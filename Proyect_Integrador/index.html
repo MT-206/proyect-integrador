@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Primer Ciclo: Redes, Packet Tracer y Ensamblaje</title>
+<meta name="description" content="Lo esencial de redes, Packet Tracer y ensamblaje de computadoras.">
+<!-- PORTADA AL COMPARTIR: cambia TU-SITIO.com por la dirección real de tu página -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="Guía de Primer Ciclo: Redes, Packet Tracer y Ensamblaje">
+<meta property="og:description" content="Lo esencial de redes, Packet Tracer y ensamblaje de computadoras.">
+<meta property="og:url" content="https://TU-SITIO.com/">
+<meta property="og:image" content="https://TU-SITIO.com/img/portada.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <h1>Guía de Primer Ciclo</h1>
+    <p class="lead">Redes, Packet Tracer y ensamblaje de computadoras: lo esencial para empezar.</p>
+    <ol class="indice">
+      <li><a href="#redes"><b>1</b>Fundamentos de redes</a></li>
+      <li><a href="#packet"><b>2</b>Packet Tracer</a></li>
+      <li><a href="#ensamblaje"><b>3</b>Ensamblaje</a></li>
+      <li><a href="#registro"><b>4</b>Registro de equipos</a></li>
+    </ol>
+  </div>
+  <svg class="hero-art" viewBox="0 0 300 200" aria-hidden="true">
+    <g class="enlaces"><line x1="150" y1="100" x2="50" y2="40"/><line x1="150" y1="100" x2="260" y2="50"/><line x1="150" y1="100" x2="70" y2="165"/><line x1="150" y1="100" x2="245" y2="160"/></g>
+    <circle class="n" cx="50" cy="40" r="14"/><circle class="n" cx="260" cy="50" r="14"/><circle class="n" cx="70" cy="165" r="14"/><circle class="n" cx="245" cy="160" r="14"/>
+    <circle class="c" cx="150" cy="100" r="22"/>
+  </svg>
+</header>
+
+<div class="layout">
+  <nav id="menu" aria-label="Secciones">
+    <a href="#redes" class="active">1. Fundamentos de redes</a>
+    <a href="#packet">2. Packet Tracer</a>
+    <a href="#ensamblaje">3. Ensamblaje</a>
+    <a href="#registro">4. Registro de equipos</a>
+  </nav>
+
+  <main>
+    <section id="redes">
+      <h2><span class="num">1</span>Fundamentos de redes</h2>
+      <figure class="banner"><img src="img/banner-redes.svg" alt="Ilustración de una LAN: un router en el centro conectado a un celular, una laptop, un televisor y una impresora" loading="lazy"></figure>
+      <p>Hoy es normal tener varios dispositivos conectados a la vez: celulares, computadoras, televisores e impresoras. Solemos pensar que todos están "conectados a Internet", pero antes de llegar a Internet existe una red más cercana: la Red de Área Local, o LAN.</p>
+
+      <h3>¿Qué es una LAN?</h3>
+      <p>Una LAN conecta dispositivos dentro de un espacio determinado, como una casa, una oficina, un colegio o una empresa. Lo que la define no es la cantidad de equipos, sino que estén en un área local. Según Cisco, permite compartir archivos, impresoras y una conexión a Internet.</p>
+      <p>La conexión puede ser por cable Ethernet o inalámbrica (Wi-Fi). Además, una LAN no es simplemente "una red de menos de 100 metros": esos 100 metros se relacionan con ciertos enlaces Ethernet de cobre, pero una LAN puede abarcar más espacio con otros equipos o medios.</p>
+
+      <h3>Tipos de red según su alcance</h3>
+      <div class="cards">
+        <article><h4>PAN</h4><p>Red personal, de pocos metros: un celular con audífonos Bluetooth.</p></article>
+        <article><h4>LAN</h4><p>Red local en una casa, oficina o laboratorio. Es rápida y de bajo costo.</p></article>
+        <article><h4>MAN</h4><p>Cubre una ciudad o un campus universitario.</p></article>
+        <article><h4>WAN</h4><p>Une redes a gran distancia. Internet es la WAN más grande.</p></article>
+      </div>
+
+      <h3>¿Cómo se comunican los dispositivos en una LAN?</h3>
+      <p>No basta con "estar en el mismo Wi-Fi". Los dispositivos necesitan identificarse y la red debe llevar la información al lugar correcto.</p>
+      <div class="cards">
+        <article><h4>Dirección IP</h4><p>Dirección numérica que identifica a un dispositivo en la red. En casa se ven direcciones privadas como 192.168.1.5.</p></article>
+        <article><h4>DHCP</h4><p>Sistema que asigna automáticamente las direcciones y demás datos que cada dispositivo necesita. Lo suele hacer el router.</p></article>
+        <article><h4>Switch</h4><p>Conecta varios dispositivos de una misma red y lleva los datos al equipo que corresponde.</p></article>
+      </div>
+      <p>Por ejemplo, si una computadora envía una foto a otra de la misma LAN, la información no necesita salir a Internet: se queda en la red local hasta llegar a su destino.</p>
+
+      <h3>¿Cómo se conecta la LAN con Internet?</h3>
+      <p>El <strong>router</strong> dirige los datos entre redes distintas y conecta la LAN con Internet. El <strong>ISP</strong> es la empresa que proporciona el acceso a Internet. Al ver un video desde el celular, el recorrido es este:</p>
+      <div class="flujo" aria-label="Celular, LAN, Router, ISP, Internet, Servicio"><span>Celular</span><span>LAN</span><span>Router</span><span>ISP</span><span>Internet</span><span>Servicio</span></div>
+      <table>
+        <thead><tr><th>Si el destino está...</th><th>Entonces...</th></tr></thead>
+        <tbody>
+          <tr><td>Dentro de la LAN</td><td>La comunicación puede quedarse en la red local.</td></tr>
+          <tr><td>Fuera de la LAN</td><td>Los datos pasan por el router hacia otras redes.</td></tr>
+        </tbody>
+      </table>
+      <p>La LAN y el Internet están relacionados, pero no son lo mismo: la LAN organiza la comunicación en tu propio espacio y el router la conecta con el exterior.</p>
+
+      <h3>Dispositivos y medios de transmisión</h3>
+      <ul class="plain">
+        <li><strong>Access point:</strong> da acceso inalámbrico (Wi-Fi) a la red cableada.</li>
+        <li><strong>Tarjeta de red (NIC):</strong> permite que un equipo se conecte; tiene una dirección MAC única.</li>
+        <li><strong>Par trenzado (UTP):</strong> el cable más usado en redes locales, con conector RJ-45.</li>
+        <li><strong>Fibra óptica:</strong> envía luz; alta velocidad y largas distancias.</li>
+      </ul>
+
+      <h3>Wi-Fi o Ethernet</h3>
+      <p>Una LAN puede usar Wi-Fi, Ethernet o ambos. La elección depende del tipo de dispositivo y de lo que se necesite.</p>
+      <table>
+        <thead><tr><th></th><th>Wi-Fi</th><th>Ethernet</th></tr></thead>
+        <tbody>
+          <tr><td>Ventaja principal</td><td>Movilidad y comodidad</td><td>Estabilidad</td></tr>
+          <tr><td>Cables</td><td>Pocos o ninguno</td><td>Uno por dispositivo</td></tr>
+          <tr><td>Agregar dispositivos</td><td>Fácil: basta la contraseña</td><td>Requiere un cable</td></tr>
+          <tr><td>Limitación</td><td>Depende de la señal, distancia y obstáculos</td><td>Menor libertad de movimiento</td></tr>
+          <tr><td>Ideal para</td><td>Celulares, tablets, laptops</td><td>PC de escritorio, consolas, televisores</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Cómo implementar una LAN Wi-Fi en casa</h3>
+      <p>No basta con contratar Internet: hay que organizar los equipos y configurar la red.</p>
+      <ol>
+        <li><strong>Ubica el router</strong> en una zona central y despejada; paredes y muebles debilitan la señal.</li>
+        <li><strong>Conéctalo con un cable Ethernet</strong> al equipo por donde llega el servicio de Internet.</li>
+        <li><strong>Configura la red:</strong> define el nombre (SSID) y cambia la contraseña de administración que viene de fábrica.</li>
+        <li><strong>Protege el Wi-Fi</strong> con WPA2 o WPA3 y una contraseña difícil de adivinar, como recomienda el NIST.</li>
+        <li><strong>Conecta los dispositivos</strong> con el nombre y la contraseña de la red.</li>
+      </ol>
+      <div class="nota"><strong>Glosario:</strong> SSID es el nombre que identifica una red Wi-Fi. WPA2/WPA3 son sistemas de seguridad que protegen el acceso a la red.</div>
+
+      <h3>Topologías</h3>
+      <p>La topología describe cómo se conectan los equipos. Elige una para ver su diagrama.</p>
+      <div class="tabs" role="tablist">
+        <button role="tab" data-t="estrella" aria-selected="true">Estrella</button>
+        <button role="tab" data-t="bus" aria-selected="false">Bus</button>
+        <button role="tab" data-t="anillo" aria-selected="false">Anillo</button>
+      </div>
+      <div class="topo">
+        <svg id="diagrama" viewBox="0 0 200 140" role="img" aria-label="Diagrama de la topología"></svg>
+        <p id="descTopo"></p>
+      </div>
+
+      <h3>Modelo OSI</h3>
+      <p>Divide la comunicación en siete capas. Cada una presta servicios a la siguiente.</p>
+      <table>
+        <thead><tr><th>Capa</th><th>Nombre</th><th>Función</th></tr></thead>
+        <tbody>
+          <tr><td>7</td><td>Aplicación</td><td>Servicios para el usuario (web, correo)</td></tr>
+          <tr><td>6</td><td>Presentación</td><td>Formato, cifrado y compresión</td></tr>
+          <tr><td>5</td><td>Sesión</td><td>Inicia y mantiene conversaciones</td></tr>
+          <tr><td>4</td><td>Transporte</td><td>Entrega confiable de datos (TCP, UDP)</td></tr>
+          <tr><td>3</td><td>Red</td><td>Direccionamiento IP y rutas</td></tr>
+          <tr><td>2</td><td>Enlace de datos</td><td>Direcciones MAC y tramas</td></tr>
+          <tr><td>1</td><td>Física</td><td>Cables, señales y bits</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Direccionamiento IP y protocolos</h3>
+      <p>Una dirección IPv4 tiene 32 bits, escritos en cuatro octetos (por ejemplo <code>192.168.1.10</code>). La máscara de subred, como <code>255.255.255.0</code>, indica qué parte identifica la red y cuál al equipo.</p>
+      <div class="chips"><span>HTTP/HTTPS</span><span>DNS</span><span>DHCP</span><span>FTP</span><span>SMTP</span><span>TCP</span><span>UDP</span><span>ICMP</span></div>
+
+      <h3>Conclusiones</h3>
+      <ul class="plain">
+        <li>Una LAN conecta dispositivos en un espacio determinado para que se comuniquen y compartan recursos.</li>
+        <li>La LAN no es lo mismo que Internet: el router la conecta con otras redes cuando hace falta.</li>
+        <li>Wi-Fi ofrece movilidad y comodidad; Ethernet, una conexión más estable. Ambos se complementan según el dispositivo.</li>
+      </ul>
+    </section>
+
+    <section id="packet">
+      <h2><span class="num">2</span>Packet Tracer</h2>
+      <figure class="banner"><img src="img/banner-packet.svg" alt="Ilustración de una ventana del simulador con un router central conectado a cuatro computadoras" loading="lazy"></figure>
+      <p>Cisco Packet Tracer es un simulador que permite diseñar, configurar y probar redes sin comprar equipos. Es ideal para practicar, porque puedes equivocarte sin riesgo.</p>
+
+      <h3>Partes de la interfaz</h3>
+      <ul class="plain">
+        <li><strong>Área de trabajo:</strong> donde construyes la topología.</li>
+        <li><strong>Barra de dispositivos:</strong> routers, switches, PC, servidores y cables.</li>
+        <li><strong>Modo tiempo real y simulación:</strong> el segundo muestra cómo viajan los paquetes paso a paso.</li>
+      </ul>
+
+      <h3>Cable correcto para cada conexión</h3>
+      <table>
+        <thead><tr><th>Conexión</th><th>Cable</th></tr></thead>
+        <tbody>
+          <tr><td>PC a switch, switch a router</td><td>Directo (copper straight-through)</td></tr>
+          <tr><td>PC a PC, switch a switch, router a router</td><td>Cruzado (copper cross-over)</td></tr>
+          <tr><td>PC a consola del router</td><td>Consola (rollover)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Práctica: dos PC y un switch</h3>
+      <ol>
+        <li>Agrega un switch y dos PC al área de trabajo.</li>
+        <li>Conecta cada PC al switch con cable directo.</li>
+        <li>En PC0 abre <em>Config</em> y asigna <code>192.168.1.10</code> con máscara <code>255.255.255.0</code>.</li>
+        <li>En PC1 asigna <code>192.168.1.11</code> con la misma máscara.</li>
+        <li>Abre el <em>Command Prompt</em> de PC0 y ejecuta <code>ping 192.168.1.11</code>.</li>
+      </ol>
+
+      <h3>Práctica: red doméstica con DHCP</h3>
+      <p>Simula una LAN de casa con los conceptos del tema 1.</p>
+      <ol>
+        <li>Agrega un router inalámbrico (Wireless Router) y conéctale una PC con cable directo.</li>
+        <li>Agrega una laptop y un celular, y conéctalos por Wi-Fi al mismo router.</li>
+        <li>En el router, abre <em>Config</em> y cambia el SSID y la contraseña (usa WPA2).</li>
+        <li>En cada equipo, activa <em>DHCP</em> y comprueba que reciba una IP como <code>192.168.0.x</code>.</li>
+        <li>Haz <code>ping</code> entre la PC y la laptop: el tráfico se queda dentro de la LAN.</li>
+      </ol>
+
+      <h3>Comandos básicos de Cisco IOS</h3>
+      <pre><code>enable
+configure terminal
+hostname R1
+interface fastEthernet 0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+end
+show ip interface brief
+write memory</code></pre>
+      <div class="nota"><strong>Consejo:</strong> guarda tu archivo con extensión <code>.pkt</code> y usa <code>show running-config</code> para revisar lo que configuraste.</div>
+    </section>
+
+    <section id="ensamblaje">
+      <h2><span class="num">3</span>Ensamblaje</h2>
+      <figure class="banner"><img src="img/banner-ensamblaje.svg" alt="Ilustración de una placa base con procesador, módulos de memoria RAM y ranuras" loading="lazy"></figure>
+      <p>Ensamblar una computadora consiste en unir sus componentes de hardware hasta dejarla funcionando. Se necesita orden, paciencia y cuidado con la electricidad estática.</p>
+
+      <h3>Componentes principales</h3>
+      <div class="cards">
+        <article><h4>Placa base</h4><p>Circuito que conecta y comunica todos los componentes.</p></article>
+        <article><h4>Procesador (CPU)</h4><p>Ejecuta las instrucciones; necesita disipador y pasta térmica.</p></article>
+        <article><h4>Memoria RAM</h4><p>Almacena datos temporales mientras el equipo trabaja.</p></article>
+        <article><h4>Almacenamiento</h4><p>Disco HDD o unidad SSD, donde se guardan archivos y el sistema.</p></article>
+        <article><h4>Fuente de poder</h4><p>Convierte la corriente de la pared en voltajes para cada pieza.</p></article>
+        <article><h4>Gabinete</h4><p>Carcasa que protege y ventila los componentes.</p></article>
+      </div>
+
+      <h3>Herramientas</h3>
+      <div class="chips"><span>Destornillador Phillips</span><span>Pulsera antiestática</span><span>Pasta térmica</span><span>Amarras de cables</span><span>Linterna</span></div>
+
+      <h3>Paso a paso</h3>
+      <p>Marca cada paso al completarlo y mira cómo avanza la barra.</p>
+      <div class="progress"><div id="barra"></div></div>
+      <p id="contador" class="small"></p>
+      <ul id="pasos" class="checks">
+        <li><label><input type="checkbox"> Descarga la estática y prepara una mesa limpia</label></li>
+        <li><label><input type="checkbox"> Instala el procesador en su zócalo, alineando el triángulo marcado</label></li>
+        <li><label><input type="checkbox"> Aplica pasta térmica y coloca el disipador</label></li>
+        <li><label><input type="checkbox"> Inserta la memoria RAM hasta oír el clic de los seguros</label></li>
+        <li><label><input type="checkbox"> Fija la placa base en el gabinete con los separadores</label></li>
+        <li><label><input type="checkbox"> Instala la fuente de poder</label></li>
+        <li><label><input type="checkbox"> Monta el disco o la unidad SSD</label></li>
+        <li><label><input type="checkbox"> Conecta los cables de energía, datos y panel frontal</label></li>
+        <li><label><input type="checkbox"> Enciende el equipo y entra al BIOS para verificar</label></li>
+      </ul>
+      <div class="nota"><strong>Seguridad:</strong> trabaja siempre con el equipo desconectado y no toques los contactos de las tarjetas.</div>
+    </section>
+
+    <section id="registro">
+      <h2><span class="num">4</span>Registro de equipos de red</h2>
+      <p>Pon en práctica lo aprendido: registra los equipos de tu propia LAN (router, switch, PC…). Los datos se guardan en tu navegador, así que siguen ahí aunque cierres o recargues la página.</p>
+
+      <form id="formEquipo" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre del equipo</label>
+          <input id="nombre" type="text" maxlength="30" placeholder="Ej.: Router sala" required>
+        </div>
+        <div class="campo">
+          <label for="tipo">Tipo</label>
+          <select id="tipo" required>
+            <option value="router">Router</option>
+            <option value="switch">Switch</option>
+            <option value="pc">PC de escritorio</option>
+            <option value="laptop">Laptop</option>
+            <option value="servidor">Servidor</option>
+            <option value="impresora">Impresora</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="ip">Dirección IP</label>
+          <input id="ip" type="text" inputmode="decimal" placeholder="192.168.1.10" required>
+        </div>
+        <div class="campo">
+          <label for="conexion">Conexión</label>
+          <select id="conexion" required>
+            <option>Ethernet</option>
+            <option>Wi-Fi</option>
+          </select>
+        </div>
+        <div class="campo ancho">
+          <label for="ubicacion">Ubicación</label>
+          <input id="ubicacion" type="text" maxlength="40" placeholder="Ej.: Sala, Laboratorio 2…" required>
+        </div>
+        <div class="campo ancho">
+          <span class="rotulo">Imagen del dispositivo (toca una para elegir el tipo)</span>
+          <div class="galeria">
+            <button type="button" data-tipo="router" aria-pressed="true"><img src="img/router.svg" alt="">Router</button>
+            <button type="button" data-tipo="switch" aria-pressed="false"><img src="img/switch.svg" alt="">Switch</button>
+            <button type="button" data-tipo="pc" aria-pressed="false"><img src="img/pc.svg" alt="">PC</button>
+            <button type="button" data-tipo="laptop" aria-pressed="false"><img src="img/laptop.svg" alt="">Laptop</button>
+            <button type="button" data-tipo="servidor" aria-pressed="false"><img src="img/servidor.svg" alt="">Servidor</button>
+            <button type="button" data-tipo="impresora" aria-pressed="false"><img src="img/impresora.svg" alt="">Impresora</button>
+          </div>
+          <div class="subir">
+            <img id="vista" src="img/router.svg" alt="Vista previa de la imagen del equipo">
+            <div>
+              <label for="foto">Subir tu propia foto (opcional)</label>
+              <input id="foto" type="file" accept="image/*">
+              <button type="button" id="quitarFoto" class="borrar" hidden>Quitar foto</button>
+            </div>
+          </div>
+        </div>
+        <div class="acciones">
+          <button type="submit" class="btn">Agregar a la tabla</button>
+          <button type="button" id="vaciar" class="btn sec">Vaciar tabla</button>
+        </div>
+        <p id="mensaje" class="msg" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="tabla-wrap">
+        <table id="tablaEquipos">
+          <thead><tr><th></th><th>Nombre</th><th>Tipo</th><th>IP</th><th>Conexión</th><th>Ubicación</th><th><span class="sr">Acción</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="contadorEquipos" class="small"></p>
+    </section>
+  </main>
+</div>
+<footer>Guía de Primer Ciclo · Redes, Packet Tracer y Ensamblaje<br>La sección 1 incluye contenido del informe de indagación sobre redes LAN.</footer>
+<script src="script.js"></script>
+</body>
+</html>
